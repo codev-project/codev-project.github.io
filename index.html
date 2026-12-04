@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fa">
+<meta name="theme-color" content="#fbf9fc">
 <meta name="description" content="CodeV builds executable scene plans to guide video generation. Explore the clay proxies, video outputs and comparisons on CodeVid-Bench.">
-<title>CodeV — Agentic Code Execution for Video Generation</title>
-<link rel="stylesheet" href="project.css?v=hero-wipe4">
+<title>CodeV: Taming Video Generation via Agentic Coding</title>
+<link rel="icon" href="codev-mark.png">
+<link rel="stylesheet" href="project.css?v=arxiv-1204">
 </head>
 <body>
 <a class="skip" href="#showcase">Skip to showcase</a>
-<header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="CodeV home"><i aria-hidden="true"></i>CodeV</a><nav aria-label="Sections"><a href="#showcase">Showcase</a><a href="#method">Method</a><a href="#results">Results</a><a class="paper-head" href="paper.pdf">Paper <span aria-hidden="true">↗</span></a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="CodeV home"><img class="brand-mark" src="codev-mark.png" alt="">CodeV</a><nav aria-label="Sections"><a href="#showcase">Showcase</a><a href="#method">Method</a><a href="#results">Results</a><a class="paper-head" href="paper.pdf?v=arxiv-1204">Paper <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="home">
 <section class="hero wrap" aria-labelledby="page-title">
 <div class="intro">
 <h1 id="page-title">Code<span>V</span></h1>
-<h2>Pushing the Frontier of Video Generation with Agentic Code Execution</h2>
+<h2>Taming Video Generation via Agentic Coding</h2>
+<div class="affiliation">Online Video BU, Tencent</div>
 <p>Coding agents build and test a scene in motion. A video renderer turns the resulting clay proxy into the final shot.</p>
-<div class="ctas"><a class="primary" href="#showcase">Explore the videos</a><a class="secondary" href="paper.pdf">Read the paper</a></div>
+<div class="ctas"><a class="primary" href="#showcase">Explore the videos</a><a class="secondary" href="paper.pdf?v=arxiv-1204">Read the paper</a></div>
 </div>
 <div class="hero-media" id="hero-media"><div class="hero-stage wipe" id="hero-stage"><video id="hero-final" playsinline muted preload="metadata"></video><video id="hero-proxy" class="wipe-front" playsinline muted preload="metadata"></video><span class="hero-side proxy-tag">Proxy</span><span class="hero-side final-tag">Final video</span></div>
 <div class="hero-controls transport"><button id="hero-play">Play both</button><input id="hero-seek" aria-label="Featured scene time" type="range" min="0" max="0" step=".01" value="0"><output id="hero-time"></output></div><div id="hero-status" role="status"></div><div class="hero-caption"><div><small>Drag to compare</small><strong id="hero-title"></strong></div><div class="hero-choices" id="hero-choices" aria-label="Featured scenes"></div></div></div>
@@ -48,12 +50,12 @@
 <p id="note"></p><details id="route"><summary>Input route map</summary><img id="map" loading="lazy" alt="Top-down route diagram provided with this request"></details><details id="request"><summary>Original prompt (Chinese)</summary><pre id="prompt" lang="zh-CN"></pre></details>
 </div></section>
 <section id="cvm" class="wrap section-pad">
-<div class="section-title"><div><p class="overline">Code Video Model comparison</p><h2>One parkour request, two outputs</h2></div><p>Follow the runner across the landmarks. Compare the surfaces and background geometry at 4, 7 and 13 seconds, the same moments shown in the paper.</p></div>
+<div class="section-title"><div><p class="overline">Code Video Model comparison</p><h2>One parkour request, two outputs</h2></div><p>Follow the runner across the landmarks. Compare the surfaces and background geometry at 4, 7 and 13 seconds, using the shared source timeline.</p></div>
 <video class="cvm-film" controls playsinline preload="none" poster="media/codev-cvm-parkour.jpg" src="media/codev-cvm-parkour.mp4" aria-label="CodeV and CVM plus H3, same request and shared timeline"></video>
 <a href="media/codev-cvm-parkour.mp4" download>Download comparison MP4</a></section>
 <section id="method" class="wrap section-pad">
 <div class="section-title"><div><p class="overline">Method</p><h2>From request to executable scene</h2></div><p>Agents translate the request into scene code, execute it and check its behavior. Motion priors guide demanding actions. A post-trained renderer follows the clay proxy and a prompt aligned with the execution trace.</p></div>
-<a class="method-figure" href="method.jpg" aria-label="Open full-resolution method diagram"><img src="method.jpg" loading="lazy" alt="Overview of the CodeV system, from scene construction and verification to proxy-conditioned video rendering"></a>
+<a class="method-figure" href="method.jpg?v=arxiv-1204" aria-label="Open full-resolution method diagram"><img src="method.jpg?v=arxiv-1204" loading="lazy" alt="Overview of the CodeV system, from scene construction and verification to proxy-conditioned video rendering"></a>
 </section>
 <section id="results" class="results-bg"><div class="wrap section-pad">
 <div class="section-title"><div><p class="overline">CodeVid-Bench</p><h2>Results on 60 requests</h2></div><p>The benchmark tests complex video requests involving actions, camera moves and scene changes. Scores are end to end. Higher is better for each metric.</p></div>
@@ -61,11 +63,11 @@
 <thead><tr><th scope="col">System</th><th scope="col">Instruction following</th><th scope="col">Motion quality</th><th scope="col">Scene consistency</th><th scope="col">Visual quality</th><th scope="col">Mean</th></tr></thead>
 <tbody><tr><th scope="row">MiniMax-H3</th><td>0.741</td><td>0.782</td><td>0.674</td><td>0.736</td><td>0.733</td></tr>
 <tr><th scope="row">Seedance 2.5</th><td>0.794</td><td>0.794</td><td>0.699</td><td><b>0.826</b></td><td>0.778</td></tr>
-<tr><th scope="row">codev-render</th><td>0.747</td><td>0.756</td><td>0.670</td><td>0.781</td><td>0.739</td></tr>
+<tr><th scope="row">CodeV-Render</th><td>0.747</td><td>0.756</td><td>0.670</td><td>0.781</td><td>0.739</td></tr>
 <tr class="ours"><th scope="row">CodeV</th><td><b>0.843</b></td><td><b>0.804</b></td><td><b>0.709</b></td><td>0.808</td><td><b>0.791</b></td></tr></tbody></table></div>
 </div></section>
 </main>
-<footer class="wrap"><a href="#home" class="logo">CodeV</a><a href="paper.pdf">Read the paper</a></footer>
+<footer class="wrap"><a href="#home" class="logo">CodeV</a><a href="paper.pdf?v=arxiv-1204">Read the paper</a></footer>
 
 <script src="cases.js" defer></script><script src="curated.js" defer></script><script src="gallery.js?v=hero-wipe4" defer></script>
 <script src="chart-shots.js?v=3" defer></script></body></html>
