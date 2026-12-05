@@ -165,9 +165,11 @@
 
 .compact-cases .dimension-leads {margin:0 0 16px;gap:clamp(12px,2vw,28px)}
 .compact-cases .dimension-leads .new-film b {font-size:clamp(17px,2vw,30px)}
-.system-study .teaser-chart {margin-top:auto}
 #showcases {background:var(--screen);color:var(--cream);padding-bottom:clamp(28px,4vw,56px)}
-.compact-cases {padding:0 var(--edge)}
+.compact-cases {padding:clamp(32px,5vh,66px) var(--edge) 0}
+.compact-cases .cap-head {margin-bottom:0}
+.compact-cases .cap-head h2 {margin:0 0 .24em;font:400 clamp(38px,5.4vw,82px)/1 Georgia,serif;letter-spacing:-.06em}
+.compact-cases .cap-tag {display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .compact-cases .program-strip {margin:0;padding:18px 0 6px}
 .compact-cases .program-rail {grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));overflow:visible}
 .compare-inputs {display:flex;align-items:center;gap:12px;margin:10px 0 14px}
@@ -177,7 +179,7 @@
 .compare-inputs img {display:block;width:clamp(82px,8vw,120px);height:clamp(54px,5.5vw,78px);object-fit:contain;background:#e1e6e0;border-radius:3px}
 .compare-inputs a:is(:hover,:focus-visible) {outline:2px solid #486853}
 @media(max-width:760px){
-  .system-study .teaser-chart,.system-study .study-more {grid-column:1/-1;grid-row:auto}
+  .system-study .study-more {grid-column:1/-1;grid-row:auto}
   .system-study .study-more {order:1}
   .compact-cases .program-rail {grid-template-columns:repeat(2,minmax(0,1fr))}
   .compare-inputs {display:block}
