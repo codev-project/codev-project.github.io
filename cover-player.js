@@ -4,7 +4,7 @@ const cover=coverElement('cover-film'), coverProxy=coverElement('cover-proxy');
 const reveal=coverElement('cover-reveal'), toggle=coverElement('cover-play');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reel=[
-  ['club-shot','Bank the Red, Sink the Eight','Billiards'],
+  ['club-shot','Pool Game','Pool Game'],
   ['ice-stop','Brake and Spray Ice','Ice stop'],
   ['dance-glide','Street Dance: Lock, Glide, Spin','Street dance'],
   ['scroll','Pull Back from the Unfolding Scroll','Scroll'],

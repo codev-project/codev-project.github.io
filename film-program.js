@@ -1,6 +1,6 @@
 'use strict';
 (async () => {
-  const response = await fetch('film-program.json?v=case-titles');
+  const response = await fetch('film-program.json?v=case-names-2');
   if (!response.ok) return;
   const films = await response.json();
   const byId = new Map(films.map(film => [film.id, film]));

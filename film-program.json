@@ -1,7 +1,7 @@
 [
   {
     "id": "billiards_third_person_bank_15s",
-    "title": "Bank the Red, Sink the Eight",
+    "title": "Pool Game",
     "description": "Follow the cue ball through the camera change and keep the black eight in sight.",
     "sections": [
       "state"
@@ -17,7 +17,7 @@
   },
   {
     "id": "rally_three_bends_15s",
-    "title": "Rally Through Three Bends",
+    "title": "Car Racing",
     "description": "Follow the blue car through a left, a right and a final left bend.",
     "sections": [
       "control"
@@ -63,7 +63,7 @@
   },
   {
     "id": "night_futsal",
-    "title": "Nutmeg the Defender",
+    "title": "Soccer Play: Through the Legs",
     "description": "The ball travels between the defender’s feet while the attacker goes around.",
     "sections": [
       "motion"
@@ -201,7 +201,7 @@
   },
   {
     "id": "archive-showcase_pov_02_cartoon_seatown_walk",
-    "title": "Pass Three Houses, Return to the Blue Door",
+    "title": "SpongeBob Follows the Path",
     "description": "Pass the three houses in order, reverse course and finish at the blue stone door.",
     "sections": [
       "control"
@@ -226,7 +226,7 @@
   },
   {
     "id": "archive-showcase_pov_01_clocktower_aerial",
-    "title": "Fly Around Big Ben to the River",
+    "title": "Flying Around Big Ben",
     "description": "Fly past the clock face on the marked curve and turn toward the river.",
     "sections": [
       "control"
