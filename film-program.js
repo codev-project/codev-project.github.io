@@ -1,6 +1,6 @@
 'use strict';
 (async () => {
-  const response = await fetch('film-program.json?v=diagram-insets');
+  const response = await fetch('film-program.json?v=guided-ben');
   if (!response.ok) return;
   const films = await response.json();
   const byId = new Map(films.map(film => [film.id, film]));
@@ -142,7 +142,7 @@
       if(still){
         media.loading='lazy';
         media.alt=role==='film'?film.renderer:'Proxy';
-        media.src='capability-previews/more/'+film.id+'-'+role+'.jpg';
+        media.src=role==='film' && film.cardPoster ? film.cardPoster : 'capability-previews/more/'+film.id+'-'+role+'.jpg';
       }else{
         media.muted=media.playsInline=true;
         media.loop=role==='film';

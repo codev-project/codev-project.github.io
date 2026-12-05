@@ -42,7 +42,7 @@ def frames(key, start, count):
     if key in references:
         path,caption=references[key]
         ref=ImageOps.contain(Image.open(SITE/path).convert('RGB'),(310,174))
-    for n,(proxy,film) in enumerate(zip(video(prefix+'-proxy.mp4',start,count),video(prefix+'-d1.mp4',start,count))):
+    for n,(proxy,film) in enumerate(zip(video(prefix+'-proxy.mp4',start,count),video('program-films/big-ben-proxy-seedance.mp4' if key=='tower' else prefix+'-d1.mp4',start,count))):
         t=n/RATE
         for im in [proxy,film]:
             draw=ImageDraw.Draw(im)

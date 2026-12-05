@@ -42,7 +42,7 @@
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     e.preventDefault();resumeHero=!background.paused;background.pause();manual=false;
     modal.showModal();boundary(75);
-    if(!film.src){film.src='promo/three-dimensions-render.mp4?v=rally-four';proxy.src='promo/three-dimensions-proxy.mp4?v=rally-four';}
+    if(!film.src){film.src='promo/three-dimensions-render.mp4?v=guided-ben';proxy.src='promo/three-dimensions-proxy.mp4?v=guided-ben';}
     film.currentTime=proxy.currentTime=0;run();
   });
   modal.onclose=()=>{film.pause();proxy.pause();launch.focus({preventScroll:true});if(resumeHero&&background.getBoundingClientRect().bottom>0)document.querySelector('#cover-play').click();};

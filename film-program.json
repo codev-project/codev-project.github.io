@@ -232,9 +232,9 @@
       "control"
     ],
     "proxy": "program-films/showcase_pov_01_clocktower_aerial-proxy.mp4",
-    "film": "program-films/showcase_pov_01_clocktower_aerial-d1.mp4",
-    "poster": "program-films/showcase_pov_01_clocktower_aerial.jpg",
-    "renderer": "Codev-Render",
+    "film": "program-films/big-ben-proxy-seedance.mp4",
+    "poster": "program-films/big-ben-proxy-seedance.jpg",
+    "renderer": "CodeV proxy + Seedance",
     "source": "2r8i1rprfw8w",
     "reference": "program-films/showcase_pov_01_clocktower_aerial-reference.jpg",
     "direct": {
@@ -248,10 +248,11 @@
       }
     },
     "benchmark": {
-      "film": "program-films/showcase_pov_01_clocktower_aerial-d1.mp4",
-      "poster": "program-films/showcase_pov_01_clocktower_aerial.jpg"
+      "film": "program-films/big-ben-proxy-seedance.mp4",
+      "poster": "program-films/big-ben-proxy-seedance.jpg"
     },
-    "diagramThumb": "program-films/diagram-thumbs/archive-showcase_pov_01_clocktower_aerial.webp"
+    "diagramThumb": "program-films/diagram-thumbs/archive-showcase_pov_01_clocktower_aerial.webp",
+    "cardPoster": "capability-previews/big-ben-guided.jpg"
   },
   {
     "id": "archive-user_mario_side_scroller",
