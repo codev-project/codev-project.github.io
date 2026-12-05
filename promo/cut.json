@@ -1,0 +1,72 @@
+[
+  {
+    "start": 0,
+    "end": 4.0,
+    "title": "The eight-ball shot"
+  },
+  {
+    "start": 4.0,
+    "end": 6.0,
+    "title": "Ice pursuit"
+  },
+  {
+    "start": 6.0,
+    "end": 8.0,
+    "title": "Street dance"
+  },
+  {
+    "start": 8.0,
+    "end": 15.0,
+    "title": "Complex instruction following"
+  },
+  {
+    "start": 15.0,
+    "end": 22.0,
+    "title": "Complex body motion"
+  },
+  {
+    "start": 22.0,
+    "end": 29.0,
+    "title": "Scene and state consistency"
+  },
+  {
+    "start": 29.0,
+    "end": 31.0,
+    "title": "The studio: reference parser"
+  },
+  {
+    "start": 31.0,
+    "end": 33.0,
+    "title": "The studio: director"
+  },
+  {
+    "start": 33.0,
+    "end": 36.5,
+    "title": "The studio: executing scene code"
+  },
+  {
+    "start": 36.5,
+    "end": 41.5,
+    "title": "Ballet: choreographer and joint trace"
+  },
+  {
+    "start": 41.5,
+    "end": 44.0,
+    "title": "Ballet: D1 film"
+  },
+  {
+    "start": 44.0,
+    "end": 47.0,
+    "title": "Renderer: clay blocking"
+  },
+  {
+    "start": 47.0,
+    "end": 50.5,
+    "title": "Renderer: articulated figures"
+  },
+  {
+    "start": 50.5,
+    "end": 53.5,
+    "title": "Renderer: detailed surfaces / credits"
+  }
+]

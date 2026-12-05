@@ -19,23 +19,18 @@
     if(['Persistent state','Scene continuity'].includes(item.group)||state.has(item.id)) return 'state';
     return 'motion';
   }
-  const list=charts.map(c=>{
-    const base='chart-films/'+c.id;
-    return {...c,title:c.name, category:c.type==='Camera path'?'camera':'motion',
-      map:base+'.png',video:base+'-shot.mp4',proxy:base+'-proxy.mp4',poster:base+'-shot.jpg',proxyPoster:base+'-proxy.jpg',external:true};
+  const list=[...featured,...archiveCases].map(item=>{
+    const chart=charts.find(c=>c.id===item.id);
+    if(chart)return {...item, ...chart, title:chart.name, map:'chart-films/'+chart.id+'.png',category:chart.type==='Camera path'?'camera':'motion'};
+    return {...item,category:category(item)};
   });
-  for(const item of [...featured,...externalCases]){
-    const alternate=list.some(c=>c.id===item.id);
-    list.push({...item,title:alternate?item.title+' (CodeV version)':item.title,
-      category:category(item),external:externalCases.includes(item)});
-  }
   const shot=el('chart-shot'), proxy=el('chart-proxy'), picker=el('case-cards');
   const pair=makePair(proxy,shot,el('chart-play'),el('chart-seek'),el('chart-time'),el('chart-status'));
   const reset=installWipe(el('chart-wipe'),'Proxy and final video');
   function select(item){
     pair.prepare();reset();
     el('chart-copy').textContent=item.desc;
-    el('case-credit').textContent=item.external?'CodeV clay proxy with Seedance 2.5 output.':'CodeV clay proxy and CodeV output.';
+    el('case-credit').textContent='CodeV clay proxy and Codev-Render output.';
     el('diagram').hidden=!item.map;
     if(item.map){el('chart-map').src=item.map;el('chart-map').alt=item.alt;el('chart-enlarge').href=item.map;}
     el('chart-marks').replaceChildren(...(item.marks||[]).map(([t,label])=>{
@@ -47,7 +42,7 @@
     }
   }
   function openCategory(key){
-    const picks=['showcase_p7_01_dragon_pov','scheduling_chart_01_studio_meeting','showcase_p7_05_ballet_three_turns','showcase_new2_02_fighting_game'];
+    const picks=['night_marble','scheduling_chart_01_studio_meeting','showcase_p7_05_ballet_three_turns'];
     const items=key==='featured'?picks.map(id=>list.find(i=>i.id===id)):list.filter(i=>i.category===key);
     el('case-categories').replaceChildren(...Object.entries(lanes).map(([id,name])=>makeButton(name,()=>openCategory(id),id===key)));
     picker.replaceChildren(...items.map((item,i)=>{
@@ -62,5 +57,11 @@
     }));
     select(items[0]);
   }
-  openCategory('featured');
+  const archiveObserver=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      archiveObserver.disconnect();
+      openCategory('featured');
+    }
+  },{rootMargin:'250px'});
+  archiveObserver.observe(el('archive'));
 })();
