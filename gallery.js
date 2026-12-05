@@ -212,6 +212,24 @@ const posterObserver = new IntersectionObserver(entries => {
 }, {rootMargin:'120px'});
 document.querySelectorAll('video[data-poster]').forEach(video=>posterObserver.observe(video));
 
+for (const block of document.querySelectorAll('.comparison-block')) {
+  function choose(buttons, selected) {
+    for (const button of buttons) {
+      const active = button === selected;
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-pressed', String(active));
+      panel.hidden = !active;
+      if (!active) for (const video of panel.querySelectorAll('video')) video.pause();
+    }
+  }
+  const categories = block.querySelectorAll('[data-group]');
+  for (const button of categories) button.onclick = () => choose(categories, button);
+  for (const group of block.querySelectorAll('.compare-group')) {
+    const picks = group.querySelectorAll('[data-pick]');
+    for (const button of picks) button.onclick = () => choose(picks, button);
+  }
+}
+
 for(const row of document.querySelectorAll('.model-row')){
   const videos=Array.from(row.querySelectorAll('video'));
   const button=row.querySelector('button'), seek=row.querySelector('input'), clock=row.querySelector('output');
@@ -226,7 +244,7 @@ for(const row of document.querySelectorAll('.model-row')){
     clock.value=master.currentTime.toFixed(1)+' / '+master.duration.toFixed(1)+' s';
   }
   function play(){
-    if(!master || !visible || manualPause || document.hidden || document.querySelector('dialog[open]'))return;
+    if(!master || row.closest("[hidden]") || !visible || manualPause || document.hidden || document.querySelector('dialog[open]'))return;
     const ticket=++generation;
     if(master.ended)videos.forEach(v=>{v.currentTime=0;});
     button.textContent='Pause';
