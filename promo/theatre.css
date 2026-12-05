@@ -23,7 +23,7 @@
 .system-study .study-refs a:hover img,.system-study .study-refs a:focus-visible img{border-color:var(--orange)}
 @media(max-width:700px){
   .system-study .ref-caption{grid-column:2;grid-row:2;align-self:start;font-size:9px}
-  .system-study .study-refs{grid-column:2;grid-row:2;padding-top:18px;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .system-study .study-refs{grid-column:2;grid-row:2;padding-top:0;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
   .system-study .study-refs a:only-child{grid-column:span 2}
   .system-study .study-refs img{height:47px}
   .system-study .study-refs a:only-child img{height:70px}
@@ -39,25 +39,3 @@
 .trailer-time{flex:1;min-width:30px;accent-color:#ff9829}
 .showcase-titlebar #system-title{min-width:0;text-wrap:balance}
 .showcase-titlebar .trailer-launch{flex-shrink:0}
-
-.system-study .step-guide {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  column-gap: clamp(9px, 1vw, 16px);
-}
-.step-guide ol {
-  margin: 0;
-  padding-left: 1.6em;
-  color: var(--cream);
-  font: 500 clamp(12px, .94vw, 14px)/1.4 Arial, sans-serif;
-  list-style-type: decimal-leading-zero;
-}
-.step-guide li {padding-left: .18em}
-.step-guide li + li {margin-top: .32em}
-.step-guide li::marker {color: var(--accent); font-weight: 700}
-@media (max-width: 760px) {
-  .system-study:has(.step-guide) {grid-template-columns: minmax(0, 1fr)}
-  .system-study:has(.step-guide) > * {grid-column: 1; grid-row: auto}
-  .system-study:has(.step-guide) .step-guide {grid-column: 1; grid-row: auto; padding-top: 0}
-  .system-study .step-guide img {height: auto}
-}

@@ -120,7 +120,9 @@
 .more-wipe-card .system-wipe{border-radius:3px;--cut:33%}
 .dimension-leads .more-wipe-card .new-film{background:transparent;padding:7px 0 0}
 .dimension-leads .more-wipe-card .new-film span{position:static;padding:0;background:none}
-.program-rail .more-wipe-card .program-card{padding-top:5px}
+.program-rail .more-wipe-card .program-card{position:absolute;z-index:5;left:5px;bottom:5px;display:grid;place-items:center;width:34px;height:34px;padding:0;background:#11191bdd;color:white;border:1px solid #ffffff70;border-radius:50%;cursor:pointer}
+.program-rail .more-wipe-card .program-card:is(:hover,:focus-visible){background:#263639;outline:2px solid var(--orange)}
+.program-rail .program-card span{font:13px/1 Arial,sans-serif;text-decoration:none}
 .program-rail .more-wipe-card .wipe-knob{width:24px;height:24px;font-size:12px}
 
 .festival #compare {background:var(--screen);color:var(--cream);border-block:1px solid var(--rule)}
