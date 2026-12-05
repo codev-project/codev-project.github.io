@@ -97,8 +97,8 @@
 .festival .map-film .map-inset{border-width:1px;transform:none}
 .festival :is(.pair-labels i,.render-row figcaption){letter-spacing:.04em;font-style:normal}
 .festival .pair-labels i:first-child{color:var(--green)}.festival .pair-labels i:last-child{color:var(--cyan)}
-.festival :is(#compare,#cvm,#method,#results){background:var(--cream);color:var(--ink);border-bottom:1px solid #bfc6c2}
-.festival :is(#compare,#archive,#results)>.wrap,.festival :is(#cvm,#method).wrap{width:auto;max-width:none;margin-inline:var(--edge)}
+.festival :is(#compare,#citation,#method,#results){background:var(--cream);color:var(--ink);border-bottom:1px solid #bfc6c2}
+.festival :is(#compare,#archive,#results)>.wrap,.festival :is(#citation,#method).wrap{width:auto;max-width:none;margin-inline:var(--edge)}
 .teaser-chart{margin:0;width:100%;font:12px/1.35 var(--label);font-variant-numeric:tabular-nums}
 .teaser-chart figcaption{font:600 17px/1.2 var(--label)}
 .plot-key{display:flex;flex-wrap:wrap;gap:6px 15px;margin:7px 0 14px;color:var(--soft)}
@@ -208,3 +208,5 @@
 .cover-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(16px,2.8vh,29px)}
 .cover-copy .cover-actions a{min-height:44px;margin-top:0;padding:10px clamp(15px,1.8vw,28px);font-size:clamp(15px,1.4vw,21px);background:#0b151bbd}
 @media(max-width:480px){.cover-copy .cover-actions a{padding-inline:12px;font-size:14px;gap:4px}}
+
+#citation pre{margin:1rem 0 0;padding:clamp(14px,2.4vw,30px);border:1px solid #bac3ba;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.05vw,16px)/1.65 monospace}
