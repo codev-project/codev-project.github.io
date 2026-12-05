@@ -211,3 +211,38 @@ body:has(.film-cover) .cover-dock{padding-right:115px}
 .model-screens figure[role=button]{cursor:pointer}
 .model-screens figure[data-listening] video,.model-screens figure[role=button]:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
 .model-screens figure[data-listening] figcaption::after{content:' · ' attr(data-listening);color:var(--orange);font-size:.8em}
+
+/* Evaluation uses the same case rail and screening area for both comparisons. */
+#compare .section-title {margin:0;align-items:baseline}
+#compare .evaluation-models {white-space:nowrap}
+#compare .comparison-block {border-top:1px solid var(--rule);margin-top:clamp(24px,3vw,42px);padding-top:clamp(16px,2vw,26px)}
+#compare .comparison-block > header {display:block}
+#compare .comparison-block h3 {margin:0;font-size:clamp(25px,3vw,44px)}
+#compare .comparison-block header p {margin:5px 0 0;max-width:none;line-height:1.45}
+.compare-dimensions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border:1px solid var(--rule);border-radius:7px;padding:3px;margin:16px 0;background:#1a2225}
+.compare-dimensions button {border:0;border-radius:4px;padding:8px 5px;line-height:1.25}
+.compare-group {display:grid;grid-template-columns:clamp(155px,17vw,240px) minmax(0,1fr);align-items:start;gap:clamp(14px,2vw,28px)}
+.compare-cases {display:grid;align-content:start;gap:3px;margin:0}
+.compare-cases button {border:0;border-left:2px solid transparent;padding:9px 12px;text-align:left;color:var(--soft);font-weight:500}
+.compare-cases button[aria-pressed=true] {border-color:var(--orange);background:#232b2e;color:var(--cream)}
+.compare-paper {margin:8px 0 0 14px;justify-self:start}
+.comparison-block .model-row {min-width:0;padding:0}
+.model-row h4 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.model-screens {gap:clamp(6px,1vw,14px)}
+.model-screens figure {display:flex;flex-direction:column}
+.model-screens figcaption {order:-1;margin:0 0 6px;line-height:1.35}
+.model-controls {display:grid;grid-template-columns:64px minmax(0,1fr) 11ch;margin-top:12px}
+.model-controls input {width:100%;margin:0}
+.model-controls output {text-align:right;font-variant-numeric:tabular-nums}
+.compare-inputs {margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.compare-inputs img {width:88px;height:54px}
+.model-screens figure[data-listening] figcaption::after {content:none}
+@media(max-width:760px){
+  .compare-group {grid-template-columns:minmax(0,1fr);gap:14px}
+  .compare-cases {display:flex;gap:5px;align-items:stretch}
+  .compare-cases button {padding:6px 8px;font-size:12px}
+  .compare-paper {margin:0 0 0 auto;align-self:center}
+  .model-screens figcaption {font-size:12px}
+  .compare-inputs {display:flex;margin-top:10px}
+  .compare-inputs div {margin:0}
+}
