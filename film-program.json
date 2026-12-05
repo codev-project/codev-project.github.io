@@ -1,7 +1,7 @@
 [
   {
     "id": "billiards_third_person_bank_15s",
-    "title": "The corner pocket",
+    "title": "Bank the Red, Sink the Eight",
     "description": "Follow the cue ball through the camera change and keep the black eight in sight.",
     "sections": [
       "state"
@@ -9,7 +9,7 @@
     "proxy": "program-films/billiards_third_person_bank_15s-proxy.mp4",
     "film": "program-films/billiards_third_person_bank_15s-d1.mp4",
     "poster": "program-films/billiards_third_person_bank_15s.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "billiards_third_person_bank_15s.mp4",
     "reference": "renderer-films/club-shot-rally-board.jpg",
     "referenceLabel": "Four-panel ball path ↗",
@@ -17,7 +17,7 @@
   },
   {
     "id": "rally_three_bends_15s",
-    "title": "Three gravel bends",
+    "title": "Rally Through Three Bends",
     "description": "Follow the blue car through a left, a right and a final left bend.",
     "sections": [
       "control"
@@ -25,7 +25,7 @@
     "proxy": "program-films/rally_three_bends_15s-proxy.mp4",
     "film": "program-films/rally_three_bends_15s-d1.mp4",
     "poster": "program-films/rally_three_bends_15s.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "rally_three_bends_15s.mp4",
     "reference": "program-films/gravel-rally-board.jpg",
     "referenceLabel": "Three-bend route ↗",
@@ -33,7 +33,7 @@
   },
   {
     "id": "medium_footballstrike",
-    "title": "First-time strike",
+    "title": "Score with a First-Time Strike",
     "description": "Follow the planted foot, the striking foot and the ball’s flight into the net.",
     "sections": [
       "motion"
@@ -41,14 +41,14 @@
     "proxy": "program-films/medium_footballstrike-proxy.mp4",
     "film": "program-films/medium_footballstrike-d1.mp4",
     "poster": "program-films/medium_footballstrike.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "medium_footballstrike.mp4",
     "reference": "program-films/medium_footballstrike-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/medium_footballstrike.webp"
   },
   {
     "id": "motion_baton",
-    "title": "The handoff",
+    "title": "Pass the Relay Baton",
     "description": "Watch both hands meet on the yellow baton before the trailing runner lets go.",
     "sections": [
       "motion"
@@ -56,14 +56,14 @@
     "proxy": "program-films/motion_baton-proxy.mp4",
     "film": "program-films/motion_baton-d1.mp4",
     "poster": "program-films/motion_baton.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "motion_baton.mp4",
     "reference": "program-films/motion_baton-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/motion_baton.webp"
   },
   {
     "id": "night_futsal",
-    "title": "Through the legs",
+    "title": "Nutmeg the Defender",
     "description": "The ball travels between the defender’s feet while the attacker goes around.",
     "sections": [
       "motion"
@@ -71,14 +71,14 @@
     "proxy": "program-films/night_futsal-proxy.mp4",
     "film": "program-films/night_futsal-d1.mp4",
     "poster": "program-films/night_futsal.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "night_futsal.mp4",
     "reference": "program-films/night_futsal-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_futsal.webp"
   },
   {
     "id": "night_ice",
-    "title": "The ice stop",
+    "title": "Brake and Spray Ice",
     "description": "A low camera holds its position as the skater brakes and sprays ice across the lens.",
     "sections": [
       "control"
@@ -86,14 +86,14 @@
     "proxy": "program-films/night_ice-proxy.mp4",
     "film": "program-films/night_ice-d1.mp4",
     "poster": "program-films/night_ice.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "night_ice.mp4",
     "reference": "program-films/night_ice-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_ice.webp"
   },
   {
     "id": "night_relay",
-    "title": "Across the platform",
+    "title": "Track the Yellow Case",
     "description": "Track the yellow case and its new carrier across the platform and behind the pillar.",
     "sections": [
       "state"
@@ -101,14 +101,14 @@
     "proxy": "program-films/night_relay-proxy.mp4",
     "film": "program-films/night_relay-revised-d1.mp4",
     "poster": "program-films/night_relay-revised-poster.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "night_relay.mp4",
     "reference": "program-films/night_relay-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_relay.webp"
   },
   {
     "id": "night_marble",
-    "title": "The brass machine",
+    "title": "Marble Run: From Seesaw to Bell",
     "description": "Follow one red marble from the seesaw to the bell, then check whether the blue flag stays raised.",
     "sections": [
       "state"
@@ -116,14 +116,14 @@
     "proxy": "program-films/night_marble-proxy.mp4",
     "film": "program-films/night_marble-d1.mp4",
     "poster": "program-films/night_marble.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "night_marble.mp4",
     "reference": "program-films/night_marble-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_marble.webp"
   },
   {
     "id": "night_rooftops",
-    "title": "Two levels",
+    "title": "Two Runners Cross on Different Levels",
     "description": "Track the runners as their paths overlap on screen at different heights.",
     "sections": [
       "control"
@@ -131,14 +131,14 @@
     "proxy": "program-films/night_rooftops-proxy.mp4",
     "film": "program-films/night_rooftops-sd.mp4",
     "poster": "program-films/night_rooftops.jpg",
-    "renderer": "Seedance 2.5",
+    "renderer": "Proxy-guided",
     "source": "night_rooftops-sd.mp4",
     "reference": "program-films/night_rooftops-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_rooftops.webp"
   },
   {
     "id": "night_kart",
-    "title": "Crystal canyon",
+    "title": "Drift and Collect Three Pickups",
     "description": "Watch the drift and the three pickups on the exit straight. The generated counter settles on three, but its intermediate digits are inconsistent.",
     "sections": [
       "state"
@@ -146,14 +146,14 @@
     "proxy": "program-films/night_kart-proxy.mp4",
     "film": "program-films/night_kart-d1.mp4",
     "poster": "program-films/night_kart.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "night_kart.mp4",
     "reference": "program-films/night_kart-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/night_kart.webp"
   },
   {
     "id": "archive-kgej1ybjjm",
-    "title": "Harvest of light",
+    "title": "Pick the Glowing Fruit",
     "description": "Count the luminous fruit before harvest and follow it as it leaves the tree.",
     "sections": [
       "state"
@@ -161,7 +161,7 @@
     "proxy": "program-films/kgej1ybjjm-proxy.mp4",
     "film": "program-films/kgej1ybjjm-d1.mp4",
     "poster": "program-films/kgej1ybjjm.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "e2e_fixpe3_1106_60",
     "reference": "program-films/kgej1ybjjm-reference.jpg",
     "direct": {
@@ -177,7 +177,7 @@
   },
   {
     "id": "archive-user_drone_chase_car_swat",
-    "title": "The convoy",
+    "title": "Follow the Sedan, Then the Van",
     "description": "In one drone shot, follow a sedan to a stop. Track the man with the briefcase until he exits, then follow a van as it stops and three people disembark.",
     "sections": [
       "state"
@@ -185,7 +185,7 @@
     "proxy": "program-films/user_drone_chase_car_swat-proxy.mp4",
     "film": "program-films/user_drone_chase_car_swat-d1.mp4",
     "poster": "program-films/user_drone_chase_car_swat.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "e2e_fixpe3_1106_60",
     "reference": "program-films/user_drone_chase_car_swat-reference.jpg",
     "direct": {
@@ -201,7 +201,7 @@
   },
   {
     "id": "archive-showcase_pov_02_cartoon_seatown_walk",
-    "title": "The undersea return",
+    "title": "Pass Three Houses, Return to the Blue Door",
     "description": "Pass the three houses in order, reverse course and finish at the blue stone door.",
     "sections": [
       "control"
@@ -209,7 +209,7 @@
     "proxy": "program-films/showcase_pov_02_cartoon_seatown_walk-proxy.mp4",
     "film": "program-films/showcase_pov_02_cartoon_seatown_walk-d1.mp4",
     "poster": "program-films/showcase_pov_02_cartoon_seatown_walk.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "e2e_fixpe3_1106_60",
     "reference": "program-films/showcase_pov_02_cartoon_seatown_walk-reference.jpg",
     "direct": {
@@ -226,7 +226,7 @@
   },
   {
     "id": "archive-showcase_pov_01_clocktower_aerial",
-    "title": "Around Big Ben",
+    "title": "Fly Around Big Ben to the River",
     "description": "Fly past the clock face on the marked curve and turn toward the river.",
     "sections": [
       "control"
@@ -234,7 +234,7 @@
     "proxy": "program-films/showcase_pov_01_clocktower_aerial-proxy.mp4",
     "film": "program-films/big-ben-proxy-seedance.mp4",
     "poster": "program-films/big-ben-proxy-seedance.jpg",
-    "renderer": "CodeV proxy + Seedance",
+    "renderer": "Proxy-guided",
     "source": "2r8i1rprfw8w",
     "reference": "program-films/showcase_pov_01_clocktower_aerial-reference.jpg",
     "direct": {
@@ -256,7 +256,7 @@
   },
   {
     "id": "archive-user_mario_side_scroller",
-    "title": "Five coins, one lost heart",
+    "title": "Lose a Heart, Keep Five Coins",
     "description": "Watch the five-coin inventory through the fall and the loss of a heart.",
     "sections": [
       "state"
@@ -264,13 +264,13 @@
     "proxy": "program-films/user_mario_side_scroller-spikes-proxy.mp4",
     "film": "program-films/user_mario_side_scroller-revised-d1.mp4",
     "poster": "program-films/user_mario_side_scroller-revised-poster.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "user_mario_side_scroller.mp4",
     "reference": "program-films/user_mario_side_scroller-reference.jpg"
   },
   {
     "id": "motion_doubles",
-    "title": "Doubles rotation",
+    "title": "Badminton Doubles: Switch Positions",
     "description": "Follow the doubles partners as they exchange positions on the badminton court.",
     "sections": [
       "control"
@@ -278,14 +278,14 @@
     "proxy": "program-films/motion_doubles-proxy.mp4",
     "film": "program-films/motion_doubles-revised-d1.mp4",
     "poster": "program-films/motion_doubles-revised-poster.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "motion_doubles",
     "reference": "program-films/motion_doubles-trace-route.jpg",
     "diagramThumb": "program-films/diagram-thumbs/motion_doubles.webp"
   },
   {
     "id": "dance_lock_glide_turn_15s",
-    "title": "Lock, glide, turn",
+    "title": "Street Dance: Lock, Glide, Spin",
     "description": "Watch the supporting foot as the dancer locks, glides sideways and turns.",
     "sections": [
       "motion"
@@ -293,14 +293,14 @@
     "proxy": "program-films/dance_lock_glide_turn_15s-proxy.mp4",
     "film": "program-films/dance_lock_glide_turn_15s-d1.mp4",
     "poster": "program-films/dance_lock_glide_turn_15s.jpg",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "source": "dance_lock_glide_turn_15s",
     "reference": "program-films/dance_lock_glide_turn_15s-reference.jpg",
     "diagramThumb": "program-films/diagram-thumbs/dance_lock_glide_turn_15s.webp"
   },
   {
     "id": "medium_bladespin",
-    "title": "On a single blade",
+    "title": "Spin on One Skate",
     "description": "Watch the skater draw her arms in, rotate on one blade and open out of the spin.",
     "sections": [
       "motion"
@@ -308,13 +308,13 @@
     "proxy": "program-films/medium_bladespin-omit-proxy.mp4",
     "film": "program-films/medium_bladespin-sd.mp4",
     "poster": "program-films/medium_bladespin.jpg",
-    "renderer": "Seedance 2.5",
+    "renderer": "Proxy-guided",
     "source": "medium_bladespin-sd.mp4",
     "reference": "program-films/medium_bladespin-reference.jpg"
   },
   {
     "id": "s2u4woad9b",
-    "title": "Neon landing",
+    "title": "Break a Fall with One Hand",
     "description": "A figure drops into the street, braces on one hand and scatters silver chips.",
     "sections": [
       "motion"
@@ -322,11 +322,11 @@
     "film": "selections/s2u4woad9b-codev.mp4",
     "poster": "selections/s2u4woad9b-codev.jpg",
     "proxy": "selections/s2u4woad9b-proxy.mp4",
-    "renderer": "Codev-Render"
+    "renderer": "CodeV-Render"
   },
   {
     "id": "scheduling_chart_01_studio_meeting",
-    "title": "A studio rendezvous",
+    "title": "Meet at the Studio Worktable",
     "description": "Track the entrant and the two seated people as they rise and meet.",
     "sections": [
       "control"
@@ -334,13 +334,13 @@
     "film": "selections/scheduling_chart_01_studio_meeting-codev.mp4",
     "poster": "selections/scheduling_chart_01_studio_meeting-codev.jpg",
     "proxy": "selections/scheduling_chart_01_studio_meeting-proxy.mp4",
-    "renderer": "Codev-Render",
+    "renderer": "CodeV-Render",
     "reference": "chart-films/scheduling_chart_01_studio_meeting.png",
     "diagramThumb": "program-films/diagram-thumbs/scheduling_chart_01_studio_meeting.webp"
   },
   {
     "id": "showcase_p7_05_ballet_three_turns",
-    "title": "Ballet in one take",
+    "title": "Ballet: Leap, Land, and Turn",
     "description": "Follow the approach, the leap and the transition to floor turns.",
     "sections": [
       "motion"
@@ -348,11 +348,11 @@
     "film": "selections/showcase_p7_05_ballet_three_turns-codev.mp4",
     "poster": "selections/showcase_p7_05_ballet_three_turns-codev.jpg",
     "proxy": "selections/showcase_p7_05_ballet_three_turns-proxy.mp4",
-    "renderer": "Codev-Render"
+    "renderer": "CodeV-Render"
   },
   {
     "id": "mountain_bike_landing_15s",
-    "title": "Over the gap",
+    "title": "Mountain Bike: Clear the Gap",
     "description": "Follow the rider from the takeoff ramp to the landing slope.",
     "sections": [
       "control"
@@ -361,13 +361,13 @@
     "proxy": "program-films/mountain_bike_landing_15s-proxy.mp4",
     "poster": "program-films/mountain_bike_landing_15s.jpg",
     "reference": "program-films/mountain_bike_landing_15s-reference.jpg",
-    "renderer": "Seedance 2.5",
+    "renderer": "Proxy-guided",
     "source": "mountain_bike_landing_15s-sd.mp4",
     "diagramThumb": "program-films/diagram-thumbs/mountain_bike_landing_15s.webp"
   },
   {
     "id": "archive-xvl418u8fz",
-    "title": "The holographic dress",
+    "title": "Holographic Dance: Turns and Isolations",
     "description": "Follow the turns and isolations in the revised stage costume.",
     "sections": [
       "motion"
@@ -376,7 +376,7 @@
     "proxy": "program-films/xvl418u8fz-proxy.mp4",
     "poster": "program-films/xvl418u8fz.jpg",
     "reference": "program-films/xvl418u8fz-reference.jpg",
-    "renderer": "Seedance 2.5",
+    "renderer": "Proxy-guided",
     "source": "xvl418u8fz-sd.mp4"
   }
 ]

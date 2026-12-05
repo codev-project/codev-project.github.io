@@ -4,11 +4,11 @@ const cover=coverElement('cover-film'), coverProxy=coverElement('cover-proxy');
 const reveal=coverElement('cover-reveal'), toggle=coverElement('cover-play');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reel=[
-  ['club-shot','The eight-ball shot','Billiards'],
-  ['ice-stop','Ice pursuit','Ice pursuit'],
-  ['dance-glide','Street dance · glide and turn','Street dance'],
-  ['scroll','The unfolding scroll','Scroll'],
-  ['colossus','The colossal flyby','Flyby'],
+  ['club-shot','Bank the Red, Sink the Eight','Billiards'],
+  ['ice-stop','Brake and Spray Ice','Ice stop'],
+  ['dance-glide','Street Dance: Lock, Glide, Spin','Street dance'],
+  ['scroll','Pull Back from the Unfolding Scroll','Scroll'],
+  ['colossus','A Colossus Sweeps Past the Camera','Flyby'],
 ].map(([key,title,shortTitle])=>{
   const base='renderer-films/'+key;
   const clip=base+({'ice-stop':'-brake','dance-glide':'-full'}[key]||'');
