@@ -6,20 +6,22 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reel=[
   ['club-shot','Pool Game','Pool Game'],
   ['ice-stop','Brake and Spray Ice','Ice stop'],
-  ['dance-glide','Street Dance: Lock, Glide, Spin','Street dance'],
+  ['soccer','Soccer Play: Through the Legs','Soccer Play'],
   ['scroll','Pull Back from the Unfolding Scroll','Scroll'],
   ['colossus','A Colossus Sweeps Past the Camera','Flyby'],
 ].map(([key,title,shortTitle])=>{
-  const base='renderer-films/'+key;
-  const clip=base+({'ice-stop':'-brake','dance-glide':'-full'}[key]||'');
-  const still=key==='dance-glide'?clip:base;
-  return {key,title,shortTitle,video:clip+'-d1.mp4',proxy:clip+'-proxy.mp4',
-    poster:still+'-d1.jpg',proxyPoster:still+'-proxy.jpg'};
+  const soccer=key==='soccer';
+  const base=soccer?'capability-previews/night_futsal-wipe':'renderer-films/'+key;
+  const clip=key==='ice-stop'?base+'-brake':base;
+  const end=soccer?'-full':'';
+  return {key,title,shortTitle,video:clip+'-d1'+end+'.mp4',proxy:clip+'-proxy'+end+'.mp4',
+    poster:base+'-d1'+end+'.jpg',proxyPoster:base+'-proxy'+end+'.jpg',
+    thumbnail:soccer?base+'-d1-full.jpg':base+'-thumb.webp'};
 });
 const boards={
-  'club-shot':['club-shot-table-axis.jpg','Shot plan','club-shot-table-axis.webp'],
-  'ice-stop':['ice-stop-staging.jpg','Skating route'],
-  'dance-glide':['dance-glide-staging.jpg','Movement diagram']
+  'club-shot':['renderer-films/club-shot-table-axis.jpg','Shot plan','renderer-films/club-shot-table-axis.webp'],
+  'ice-stop':['renderer-films/ice-stop-staging.jpg','Skating route','renderer-films/ice-stop-board-large.webp'],
+  'soccer':['capability-previews/night_futsal-reference-0.jpg','Movement diagram']
 };
 const boardButton=coverElement('cover-inputs');
 const picker=coverElement('cover-picker');
@@ -28,7 +30,7 @@ const coverButtons=reel.map((film,index)=>{
   button.type='button';
   button.setAttribute('aria-label','Play '+film.title);
   button.title=film.title;
-  const image=new Image();image.alt='';image.fetchPriority='low';image.src='renderer-films/'+film.key+'-thumb.webp';
+  const image=new Image();image.alt='';image.fetchPriority='low';image.src=film.thumbnail;
   const label=document.createElement('span');label.textContent=film.shortTitle;
   button.append(image,label);
   button.onclick=()=>selectCover(index,true);
@@ -46,7 +48,7 @@ function openingShare(){
   return ['scroll','colossus'].includes(reel[reelIndex].key)?100:75;
 }
 function wipeSeconds(){
-  return { 'dance-glide':2.2, 'ice-stop':1.45 }[reel[reelIndex].key]||1.8;
+  return { 'ice-stop':1.45 }[reel[reelIndex].key]||1.8;
 }
 let revealFrame;
 function ease(progress){
@@ -81,13 +83,13 @@ function selectCover(i,play){
   for(const [video,src,poster] of [[cover,film.video,film.poster],[coverProxy,film.proxy,film.proxyPoster]]){
     if(video.getAttribute('src')!==src){video.poster=poster;video.src=src;}
     else if(video.currentTime>0)video.currentTime=0;
-    video.defaultPlaybackRate=video.playbackRate=film.key==='dance-glide'?1.12:1;
+    video.defaultPlaybackRate=video.playbackRate=1;
   }
   coverElement('cover-name').textContent=film.title;
   const board=boards[film.key];
   boardButton.hidden=!board;
   if(board){
-    boardButton.querySelector('img').src='renderer-films/'+(board[2] || film.key+'-board-large.webp');
+    boardButton.querySelector('img').src=board[2] || board[0];
     boardButton.querySelector('span').textContent=board[1]+' ↗';
   }
   coverButtons.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===reelIndex)));
@@ -115,7 +117,7 @@ boardButton.onclick=()=>{
   resumeAfterBoard=!cover.paused;cover.pause();
   coverElement('club-refs-title').textContent=film.title+' · '+label;
   const image=coverElement('cover-board-full');
-  image.alt=label+' for '+film.title;image.src='renderer-films/'+source;
+  image.alt=label+' for '+film.title;image.src=source;
   clubReferences.showModal();
 };
 clubReferences.addEventListener('close',()=>{if(resumeAfterBoard)playReel();});
