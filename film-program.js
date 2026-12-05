@@ -4,7 +4,7 @@
   if (!response.ok) return;
   const films = await response.json();
   const byId = new Map(films.map(film => [film.id, film]));
-  const headliners=new Set(Array.from(document.querySelectorAll('.dimension-leads [data-screening]'), button=>button.dataset.screening));
+  const headliners=new Set(Array.from(document.querySelectorAll('#showcase [data-screening]'), button=>button.dataset.screening));
   const modal = document.querySelector('#program-viewer');
   const playing = modal.querySelector('.program-play');
   const timeline = modal.querySelector('input');
@@ -180,7 +180,7 @@
   for(const button of document.querySelectorAll('[data-screening]')){
     const film=byId.get(button.dataset.screening);
     button.onclick=()=>open(film,button);
-    if(button.closest('#more-cases')) mountCasePreview(button.parentElement,button,film);
+    if(button.closest('.dimension-leads')) mountCasePreview(button.parentElement,button,film);
   }
   for(const rail of document.querySelectorAll('[data-program]')) {
     const key=rail.dataset.program;
