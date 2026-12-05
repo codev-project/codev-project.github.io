@@ -4,7 +4,7 @@
   if (!response.ok) return;
   const films = await response.json();
   const byId = new Map(films.map(film => [film.id, film]));
-  const headliners=new Set(Array.from(document.querySelectorAll('#showcase [data-screening]'), button=>button.dataset.screening));
+  const headliners=new Set(Array.from(document.querySelectorAll('#showcase [data-screening], .dimension-leads [data-screening]'), button=>button.dataset.screening));
   const modal = document.querySelector('#program-viewer');
   const playing = modal.querySelector('.program-play');
   const timeline = modal.querySelector('input');
