@@ -76,7 +76,8 @@
     if(film.reference){
       ref.href=film.reference;
       const thumbnail=new Image();thumbnail.alt='';thumbnail.src=film.reference;
-      ref.replaceChildren(thumbnail,film.referenceLabel||'Input reference ↗');
+      const art=document.createElement('span');art.className='input-art';art.append(thumbnail);
+      ref.replaceChildren(art,film.referenceLabel||'Input reference ↗');
     }
     modal.querySelector('[role=status]').textContent='';
     timeline.value=0;clock.value='';

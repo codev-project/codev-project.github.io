@@ -90,7 +90,7 @@ function selectCover(i,play){
   boardButton.hidden=!board;
   if(board){
     boardButton.querySelector('img').src=board[2] || board[0];
-    boardButton.querySelector('span').textContent='User input · '+board[1]+' ↗';
+    boardButton.querySelector('.board-caption').textContent=board[1]+' ↗';
   }
   coverButtons.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===reelIndex)));
   if(play){

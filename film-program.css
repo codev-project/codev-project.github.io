@@ -247,6 +247,14 @@ body:has(.film-cover) .cover-dock{padding-right:115px}
   .compare-inputs div {margin:0}
 }
 
-.study-screen .study-refs a::after{content:'User input';display:block;background:#141a1c;color:#fff;padding:3px 4px;text-align:center;font:650 clamp(13px,1vw,16px)/1.2 var(--label);border-radius:0 0 3px 3px;pointer-events:none}
+.study-refs a,.compare-inputs a,.input-art{position:relative}
+.study-refs a::after,.diagram-inset::after,.compare-inputs a::after,.input-art::after{content:'User input';position:absolute;bottom:2px;left:2px;padding:2px 4px;border-radius:2px;background:#101719ed;color:#fff;white-space:nowrap;font:650 11px/1.15 var(--label);pointer-events:none}
+.study-refs a::after,#cover-inputs .input-art::after,#club-references .input-art::after{font-size:clamp(13px,1vw,16px)}
+.program-rail .diagram-inset{min-width:60px}
+.program-ref .input-art{display:inline-block;vertical-align:middle;margin-right:8px}
+.program-ref .input-art img{display:block;margin:0}
+#cover-inputs .input-art{display:block;padding:0}
+#club-references .input-art{width:fit-content;max-width:100%;margin:auto}
+#club-references .input-art img{width:auto;max-width:100%}
 .film-cover .hero-byline{margin:8px 0 0;max-width:65ch;font:500 clamp(12px,1.1vw,17px)/1.5 var(--label);color:#fff;text-shadow:0 1px 5px #101719}
 .hero-byline span{white-space:nowrap}.hero-byline sup{line-height:0}.hero-byline small{display:block;font-size:.83em}
