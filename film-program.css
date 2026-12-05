@@ -193,3 +193,8 @@
 }
 
 @media(max-width:700px){.festival .top .wrap{height:auto;min-height:54px;gap:8px;padding-block:5px}.festival .top nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:2px 8px}}
+
+.nav-brand{display:flex;align-items:center;gap:clamp(8px,1.1vw,16px);flex:none}
+.nav-code{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;color:#141a1c;background:var(--orange);border-radius:20px;text-decoration:none;font:700 14px/1.4 var(--label)}
+.nav-code:is(:hover,:focus-visible){background:var(--cream)}
+@media(max-width:900px){.festival .top nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px}}
