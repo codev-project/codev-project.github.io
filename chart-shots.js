@@ -7,6 +7,7 @@
     {id:'scheduling_chart_02_courtyard',name:'Courtyard',type:'Actor blocking',alt:'Courtyard plan showing three starting zones and paths past the tree and café tables.',desc:'The tree and tables anchor the courtyard. Watch the figures move from separate areas toward the group on the right.',marks:[[0.3,'Starting positions'],[5,'Person by the tree'],[12,'Crossing the courtyard'],[14.5,'Group on the right']]}
   ];
   const lanes = {
+    featured: 'Highlights',
     camera: 'Camera & routes',
     motion: 'Action & blocking',
     state: 'State & continuity'
@@ -28,7 +29,7 @@
     list.push({...item,title:alternate?item.title+' (CodeV version)':item.title,
       category:category(item),external:externalCases.includes(item)});
   }
-  const shot=el('chart-shot'), proxy=el('chart-proxy'), picker=el('case-select');
+  const shot=el('chart-shot'), proxy=el('chart-proxy'), picker=el('case-cards');
   const pair=makePair(proxy,shot,el('chart-play'),el('chart-seek'),el('chart-time'),el('chart-status'));
   const reset=installWipe(el('chart-wipe'),'Proxy and final video');
   function select(item){
@@ -46,11 +47,20 @@
     }
   }
   function openCategory(key){
-    const items=list.filter(i=>i.category===key);
+    const picks=['showcase_p7_01_dragon_pov','scheduling_chart_01_studio_meeting','showcase_p7_05_ballet_three_turns','showcase_new2_02_fighting_game'];
+    const items=key==='featured'?picks.map(id=>list.find(i=>i.id===id)):list.filter(i=>i.category===key);
     el('case-categories').replaceChildren(...Object.entries(lanes).map(([id,name])=>makeButton(name,()=>openCategory(id),id===key)));
-    picker.replaceChildren(...items.map((item,i)=>new Option(item.title,String(i))));
-    picker.onchange=()=>select(items[Number(picker.value)]);
+    picker.replaceChildren(...items.map((item,i)=>{
+      const button=makeButton('',()=>{
+        for(const card of picker.children) card.setAttribute('aria-pressed',String(card===button));
+        select(item);
+      },i===0);
+      const name=document.createElement('span');
+      name.textContent=item.title;
+      button.append(imageNode(item.map||item.poster,''),name);
+      return button;
+    }));
     select(items[0]);
   }
-  openCategory('camera');
+  openCategory('featured');
 })();
