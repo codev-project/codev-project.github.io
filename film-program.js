@@ -4,7 +4,6 @@
   if (!response.ok) return;
   const films = await response.json();
   const byId = new Map(films.map(film => [film.id, film]));
-  const headliners=new Set(Array.from(document.querySelectorAll('#showcase [data-screening], .dimension-leads [data-screening]'), button=>button.dataset.screening));
   const modal = document.querySelector('#program-viewer');
   const playing = modal.querySelector('.program-play');
   const timeline = modal.querySelector('input');
@@ -130,64 +129,8 @@
     link.append(img);
     return link;
   }
-  function mountCasePreview(frame,button,film) {
-    frame.classList.add('diagram-card','more-wipe-card');
-    const stage=document.createElement('div');
-    stage.className='wipe system-wipe';
-    stage.dataset.title=film.title;
-    const still=button.classList.contains('program-card');
-    for(const role of ['film','proxy']) {
-      const media=document.createElement(still?'img':'video');
-      media.className=role==='film'?'study-preview':'study-preview wipe-front';
-      if(still){
-        media.loading='lazy';
-        media.alt=role==='film'?film.renderer:'Proxy';
-        media.src=role==='film' && film.cardPoster ? film.cardPoster : 'capability-previews/more/'+film.id+'-'+role+'.jpg';
-      }else{
-        media.muted=media.playsInline=true;
-        media.loop=role==='film';
-        media.preload='none';
-        media.dataset.src='capability-previews/more/'+film.id+'-'+role+'.mp4';
-        media.setAttribute('aria-label',role==='film'?film.renderer:'Proxy');
-      }
-      stage.append(media);
-    }
-    frame.insertBefore(stage,button);
-    if(still)installWipe(stage,film.title,33);
-    else{
-      setupExhibitWipe(stage);
-      stage.querySelectorAll('video').forEach(video=>exhibitObserver.observe(video));
-    }
-    if(film.diagramThumb) frame.append(diagramLink(film));
-  }
-  function card(film,comparison) {
-    const button=document.createElement('button');
-    button.type='button';button.className='program-card';button.dataset.caseId=film.id;
-    button.setAttribute('aria-haspopup','dialog');
-
-    const name=document.createElement('span');name.textContent=film.title;
-    const label=document.createElement('small');label.textContent=comparison?'Three-model comparison':film.renderer;
-    if(comparison) {
-      const img=new Image();img.loading='lazy';img.alt='';img.src=film.benchmark?.poster||film.poster;button.append(img);
-    }
-    button.append(name,label);button.onclick=()=>open(film,button,comparison);
-    if(comparison) return button;
-    const frame=document.createElement('div');
-    frame.append(button);
-    mountCasePreview(frame,button,film);
-    return frame;
-  }
-  for(const button of document.querySelectorAll('[data-screening]')){
-    const film=byId.get(button.dataset.screening);
+  for(const button of document.querySelectorAll('[data-screening], .program-card[data-case-id]')){
+    const film=byId.get(button.dataset.screening || button.dataset.caseId);
     button.onclick=()=>open(film,button);
-    if(button.closest('.dimension-leads')) mountCasePreview(button.parentElement,button,film);
-  }
-  for(const rail of document.querySelectorAll('[data-program]')) {
-    const key=rail.dataset.program;
-    const selected=key==='comparison'
-      ? ['archive-showcase_pov_01_clocktower_aerial','archive-showcase_pov_02_cartoon_seatown_walk','archive-user_drone_chase_car_swat','archive-kgej1ybjjm'].map(id=>byId.get(id))
-      : films.filter(f=>f.sections.includes(key) && !headliners.has(f.id));
-    rail.style.setProperty('--study-count',selected.length);
-    rail.replaceChildren(...selected.map(f=>card(f,key==='comparison')));
   }
 })();

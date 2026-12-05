@@ -123,6 +123,7 @@ filmDialog.onclose=()=>{detailPair.pause();for(const video of [detail,detailProx
 function setupExhibitWipe(stage){
   const [film,proxy]=stage.querySelectorAll('video');
   installWipe(stage,stage.dataset.title+' — drag to compare proxy and render',33);
+  if(!film) return;
   film.addEventListener('timeupdate',()=>{
     if(!film.paused){
       syncCompanion(film,proxy);
