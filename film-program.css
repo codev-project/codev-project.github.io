@@ -246,3 +246,5 @@ body:has(.film-cover) .cover-dock{padding-right:115px}
   .compare-inputs {display:flex;margin-top:10px}
   .compare-inputs div {margin:0}
 }
+
+.film-cover .hero-byline{margin:8px 0 0;font:500 clamp(12px,1.1vw,17px)/1.4 var(--label);color:#fff;text-shadow:0 1px 5px #101719}.hero-byline small{font-size:.85em}
