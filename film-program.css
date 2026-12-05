@@ -258,3 +258,13 @@ body:has(.film-cover) .cover-dock{padding-right:115px}
 #club-references .input-art img{width:auto;max-width:100%}
 .film-cover .hero-byline{margin:8px 0 0;max-width:65ch;font:500 clamp(12px,1.1vw,17px)/1.5 var(--label);color:#fff;text-shadow:0 1px 5px #101719}
 .hero-byline span{white-space:nowrap}.hero-byline sup{line-height:0}.hero-byline small{display:block;font-size:.83em}
+
+.compare-sidebar .compare-inputs {display:block}
+.compare-sidebar .compare-inputs > span {display:none}
+.compare-sidebar .compare-inputs > div {display:grid;gap:8px;overflow:visible;padding:0}
+.compare-sidebar .compare-inputs img {width:100%;height:auto;max-height:200px;object-fit:contain}
+@media(max-width:760px){
+  .compare-sidebar .compare-inputs > div {grid-template-columns:repeat(auto-fit,minmax(100px,1fr));max-width:360px}
+  .compare-sidebar .compare-inputs img {max-height:150px}
+}
+.compare-sidebar .compare-inputs > div:has(a:nth-child(3)) {grid-template-columns:repeat(2,minmax(0,1fr))}

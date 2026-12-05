@@ -227,6 +227,8 @@ for (const block of document.querySelectorAll('.comparison-block')) {
       const panel = document.getElementById(button.getAttribute('aria-controls'));
       button.setAttribute('aria-pressed', String(active));
       panel.hidden = !active;
+      const reference = block.querySelector(`[data-reference-for="${panel.id}"]`);
+      if (reference) reference.hidden = !active;
       if (!active) for (const video of panel.querySelectorAll('video')) video.pause();
     }
   }
