@@ -1,0 +1,157 @@
+(() => {
+  const button = document.querySelector('#site-audio');
+  const label = button.querySelector('span');
+  const score = new Audio();
+  score.loop = true;
+  score.volume = 0.32;
+  // Encoded clips with a native audio stream, indexed by their deployed path.
+  const tracks = new Set([
+    "capability-previews/night_futsal-wipe-d1-full.mp4",
+    "chart-films/scheduling_chart_01_studio_meeting-shot.mp4",
+    "chart-films/scheduling_chart_02_courtyard-shot.mp4",
+    "chart-films/showcase_pov_01_clocktower_aerial-shot.mp4",
+    "chart-films/showcase_pov_02_cartoon_seatown_walk-shot.mp4",
+    "media/showcase_new2_01_petrify_corridor-final.mp4",
+    "media/showcase_new2_02_fighting_game-final.mp4",
+    "media/showcase_new2_02_fighting_game-h3.mp4",
+    "media/showcase_new2_02_fighting_game-sd.mp4",
+    "media/showcase_p7_03_tiny_windowsill-final.mp4",
+    "media/showcase_p7_03_tiny_windowsill-h3.mp4",
+    "media/showcase_p7_03_tiny_windowsill-sd.mp4",
+    "media/showcase_p7_04_flip_combo-final.mp4",
+    "media/showcase_p7_05_ballet_three_turns-final.mp4",
+    "media/showcase_p7_05_ballet_three_turns-h3.mp4",
+    "media/showcase_p7_05_ballet_three_turns-sd.mp4",
+    "media/showcase_pov_01_clocktower_aerial-final.mp4",
+    "media/showcase_pov_02_cartoon_seatown_walk-final.mp4",
+    "media/showcase_pov_02_cartoon_seatown_walk-h3.mp4",
+    "program-films/big-ben-proxy-seedance.mp4",
+    "program-films/billiards_third_person_bank_15s-d1.mp4",
+    "program-films/dance_lock_glide_turn_15s-d1.mp4",
+    "program-films/kgej1ybjjm-d1.mp4",
+    "program-films/kgej1ybjjm-h3-direct.mp4",
+    "program-films/kgej1ybjjm-sd-direct.mp4",
+    "program-films/medium_bladespin-sd.mp4",
+    "program-films/medium_footballstrike-d1.mp4",
+    "program-films/motion_baton-d1.mp4",
+    "program-films/motion_doubles-revised-d1.mp4",
+    "program-films/mountain_bike_landing_15s-sd.mp4",
+    "program-films/night_futsal-d1.mp4",
+    "program-films/night_ice-d1.mp4",
+    "program-films/night_kart-d1.mp4",
+    "program-films/night_marble-d1.mp4",
+    "program-films/night_relay-revised-d1.mp4",
+    "program-films/night_rooftops-sd.mp4",
+    "program-films/rally_three_bends_15s-d1.mp4",
+    "program-films/showcase_pov_01_clocktower_aerial-d1.mp4",
+    "program-films/showcase_pov_01_clocktower_aerial-h3-direct.mp4",
+    "program-films/showcase_pov_01_clocktower_aerial-sd-direct.mp4",
+    "program-films/showcase_pov_02_cartoon_seatown_walk-d1.mp4",
+    "program-films/showcase_pov_02_cartoon_seatown_walk-h3-direct.mp4",
+    "program-films/showcase_pov_02_cartoon_seatown_walk-sd-direct.mp4",
+    "program-films/user_drone_chase_car_swat-d1.mp4",
+    "program-films/user_drone_chase_car_swat-h3-direct.mp4",
+    "program-films/user_drone_chase_car_swat-sd-direct.mp4",
+    "program-films/user_mario_side_scroller-revised-d1.mp4",
+    "program-films/xvl418u8fz-sd.mp4",
+    "promo/three-dimensions-render.mp4",
+    "promo/three-dimensions.mp4",
+    "renderer-films/club-shot-d1.mp4",
+    "selections/19nd1p10vr-codev.mp4",
+    "selections/2gmg4g8ayk-codev.mp4",
+    "selections/2zcfmcpktn-seedance.mp4",
+    "selections/5sdai3efg3-seedance.mp4",
+    "selections/7obs86wbtm-seedance.mp4",
+    "selections/c4ogpzinfe-seedance.mp4",
+    "selections/c9c5yf1vzf-seedance.mp4",
+    "selections/ceqzwftowc-seedance.mp4",
+    "selections/drzawrw8by-codev.mp4",
+    "selections/e9wio4gprf-codev.mp4",
+    "selections/idi6v00pgd-seedance.mp4",
+    "selections/ilytzirmyn-seedance.mp4",
+    "selections/lalv6rnuwj-seedance.mp4",
+    "selections/o1snrqtm4v-seedance.mp4",
+    "selections/p2tkqxkxil-seedance.mp4",
+    "selections/s2u4woad9b-codev.mp4",
+    "selections/scheduling_chart_01_studio_meeting-codev.mp4",
+    "selections/scheduling_chart_02_courtyard-codev.mp4",
+    "selections/showcase_new2_01_petrify_corridor-seedance.mp4",
+    "selections/showcase_new2_02_fighting_game-codev.mp4",
+    "selections/showcase_p7_01_dragon_pov-codev.mp4",
+    "selections/showcase_p7_02_arena_pov-seedance.mp4",
+    "selections/showcase_p7_04_flip_combo-seedance.mp4",
+    "selections/showcase_p7_05_ballet_three_turns-codev.mp4",
+    "selections/showcase_p7_06_swing_duet-seedance.mp4",
+    "selections/showcase_p7_07_basketball_alleyoop-seedance.mp4",
+    "selections/showcase_parkour_oner_15s-seedance.mp4",
+    "selections/showcase_pov_01_clocktower_aerial-codev.mp4",
+    "selections/showcase_pov_02_cartoon_seatown_walk-codev.mp4",
+    "selections/u38i9gmav0-seedance.mp4",
+    "selections/user_drone_chase_car_swat-seedance.mp4",
+    "selections/user_mario_side_scroller-codev.mp4",
+    "selections/v338j4e27n-seedance.mp4",
+    "selections/woy94k78lf-seedance.mp4",
+    "selections/x0pd69pk6h-codev.mp4",
+    "selections/x0v6g848m3-seedance.mp4",
+    "selections/xvl418u8fz-seedance.mp4"
+]
+  );
+  let enabled = false, active = null, pending = false, preferred = null;
+
+  function chooseVideo(dialog) {
+    let best = null, bestScore = -Infinity;
+    for (const v of (dialog || document).querySelectorAll('video')) {
+      if (v.paused || !v.currentSrc || v.matches('.wipe-front, #cover-proxy, #trailer-proxy, #detail-proxy') || /-proxy(?:-full)?\.mp4(?:\?|$)/i.test(v.currentSrc) || v.getAttribute('aria-label')?.startsWith('Executed proxy') || v.closest('dialog:not([open])')) continue;
+      const r = v.getBoundingClientRect();
+      const height = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      const width = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
+      if (height <= 0 || width <= 0) continue;
+      const rating = (preferred?.contains(v) ? 2 : 0) + height / innerHeight -
+        Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) / innerHeight;
+      if (rating > bestScore) { bestScore = rating; best = v; }
+    }
+    return best;
+  }
+
+  function update() {
+    pending = false;
+    const dialog = document.querySelector('dialog[open]');
+    const host = dialog || document.body;
+    if (button.parentNode !== host) host.append(button);
+    const video = enabled && !document.hidden ? chooseVideo(dialog) : null;
+    if (active && active !== video) active.muted = true;
+    active = video;
+    const path = video && decodeURI(new URL(video.currentSrc).pathname).slice(new URL('.', document.baseURI).pathname.length);
+    const native = video && (tracks.has(path) || video.audioTracks?.length > 0);
+    if (video) video.muted = !native;
+    if (video && !native) {
+      if (!score.hasAttribute('src')) score.src = 'promo/project-score.m4a';
+      if (score.paused) score.play().catch(() => {});
+    } else score.pause();
+    button.setAttribute('aria-pressed', String(enabled));
+    label.textContent = enabled ? 'Sound on' : 'Sound off';
+  }
+
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(update); }
+  }
+  button.onclick = () => { enabled = !enabled; update(); };
+  document.addEventListener('pointerdown', e => {
+    if (!button.contains(e.target)) preferred = e.target.closest('.model-row,.study-screen,.render-study,.diagram-card,.film-cover,.flow-step');
+    schedule();
+  }, true);
+  for (const event of ['play','pause','ended','loadedmetadata','emptied']) {
+    document.addEventListener(event, e => {
+      if (e.target instanceof HTMLVideoElement) {
+        if (event === 'play' && e.target !== active) e.target.muted = true;
+        schedule();
+      }
+    }, true);
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? update() : schedule());
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  const observer = new MutationObserver(schedule);
+  for (const dialog of document.querySelectorAll('dialog')) observer.observe(dialog, {attributes:true,attributeFilter:['open']});
+  update();
+})();

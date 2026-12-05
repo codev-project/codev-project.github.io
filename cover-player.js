@@ -14,7 +14,7 @@ const reel=[
   const base=soccer?'capability-previews/night_futsal-wipe':'renderer-films/'+key;
   const clip=key==='ice-stop'?base+'-brake':base;
   const end=soccer?'-full':'';
-  return {key,title,shortTitle,video:clip+'-d1'+end+'.mp4',proxy:clip+'-proxy'+end+'.mp4',
+  return {key,title,shortTitle,video:clip+'-d1'+end+'.mp4'+(soccer || key==='club-shot'?'?v=audio':''),proxy:clip+'-proxy'+end+'.mp4',
     poster:base+'-d1'+end+'.jpg',proxyPoster:base+'-proxy'+end+'.jpg',
     thumbnail:soccer?base+'-d1-full.jpg':base+'-thumb.webp'};
 });
