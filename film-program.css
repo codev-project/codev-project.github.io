@@ -204,3 +204,7 @@
 #site-audio[aria-pressed=false] .audio-on,#site-audio[aria-pressed=true] .audio-off{display:none}
 body:has(.film-cover) .cover-dock{padding-right:115px}
 @media(max-width:700px){body:has(.film-cover) .cover-dock{padding-right:0;bottom:58px}.film-cover .cover-copy{bottom:192px}}
+
+.model-screens figure[role=button]{cursor:pointer}
+.model-screens figure[data-listening] video,.model-screens figure[role=button]:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.model-screens figure[data-listening] figcaption::after{content:' · ' attr(data-listening);color:var(--orange);font-size:.8em}

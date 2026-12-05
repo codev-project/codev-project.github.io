@@ -11,6 +11,28 @@
     "chart-films/scheduling_chart_02_courtyard-shot.mp4",
     "chart-films/showcase_pov_01_clocktower_aerial-shot.mp4",
     "chart-films/showcase_pov_02_cartoon_seatown_walk-shot.mp4",
+    "compare-films/bowl-h3.mp4",
+    "compare-films/bowl-ours.mp4",
+    "compare-films/bowl-seedance.mp4",
+    "compare-films/colossus-h3.mp4",
+    "compare-films/colossus-ours.mp4",
+    "compare-films/colossus-seedance.mp4",
+    "compare-films/dance-h3.mp4",
+    "compare-films/dog-h3.mp4",
+    "compare-films/dog-ours.mp4",
+    "compare-films/dog-seedance.mp4",
+    "compare-films/moth-h3.mp4",
+    "compare-films/moth-ours.mp4",
+    "compare-films/moth-seedance.mp4",
+    "compare-films/mountain-h3.mp4",
+    "compare-films/mountain-ours.mp4",
+    "compare-films/mountain-seedance.mp4",
+    "compare-films/phone-h3.mp4",
+    "compare-films/phone-ours.mp4",
+    "compare-films/phone-seedance.mp4",
+    "compare-films/scroll-h3.mp4",
+    "compare-films/scroll-ours.mp4",
+    "compare-films/scroll-seedance.mp4",
     "media/showcase_new2_01_petrify_corridor-final.mp4",
     "media/showcase_new2_02_fighting_game-final.mp4",
     "media/showcase_new2_02_fighting_game-h3.mp4",
@@ -101,12 +123,15 @@
   function chooseVideo(dialog) {
     let best = null, bestScore = -Infinity;
     for (const v of (dialog || document).querySelectorAll('video')) {
-      if (v.paused || !v.currentSrc || v.matches('.wipe-front, #cover-proxy, #trailer-proxy, #detail-proxy') || /-proxy(?:-full)?\.mp4(?:\?|$)/i.test(v.currentSrc) || v.getAttribute('aria-label')?.startsWith('Executed proxy') || v.closest('dialog:not([open])')) continue;
+      if (v.paused || !v.currentSrc || v.closest('dialog:not([open])')) continue;
+      const explicit = preferred?.matches('.model-screens figure') && preferred.contains(v);
+      if (!explicit && (v.matches('.wipe-front, #cover-proxy, #trailer-proxy, #detail-proxy') || /-proxy(?:-full)?\.mp4(?:\?|$)/i.test(v.currentSrc) || v.getAttribute('aria-label')?.startsWith('Executed proxy'))) continue;
       const r = v.getBoundingClientRect();
       const height = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
       const width = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
       if (height <= 0 || width <= 0) continue;
-      const rating = (preferred?.contains(v) ? 2 : 0) + height / innerHeight -
+      if (explicit) return v;
+      const rating = (preferred?.contains(v) ? 3 : 0) + height / innerHeight -
         Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) / innerHeight;
       if (rating > bestScore) { bestScore = rating; best = v; }
     }
@@ -119,25 +144,54 @@
     const host = dialog || document.body;
     if (button.parentNode !== host) host.append(button);
     const video = enabled && !document.hidden ? chooseVideo(dialog) : null;
-    if (active && active !== video) active.muted = true;
+    if (active && active !== video) {
+      active.muted = true;
+      active.closest('.model-screens figure')?.removeAttribute('data-listening');
+    }
     active = video;
     const path = video && decodeURI(new URL(video.currentSrc).pathname).slice(new URL('.', document.baseURI).pathname.length);
     const native = video && (tracks.has(path) || video.audioTracks?.length > 0);
-    if (video) video.muted = !native;
+    if (video) {
+      video.muted = !native;
+      video.closest('.model-screens figure')?.setAttribute('data-listening', native ? 'Original audio' : 'Project music');
+    }
     if (video && !native) {
       if (!score.hasAttribute('src')) score.src = 'promo/project-score.m4a';
       if (score.paused) score.play().catch(() => {});
     } else score.pause();
     button.setAttribute('aria-pressed', String(enabled));
-    label.textContent = enabled ? 'Sound on' : 'Sound off';
+    label.textContent = !enabled ? 'Sound off' : !video ? 'Sound on' : native ? 'Original audio' : 'Project music';
   }
 
   function schedule() {
     if (!pending) { pending = true; requestAnimationFrame(update); }
   }
   button.onclick = () => { enabled = !enabled; update(); };
-  document.addEventListener('pointerdown', e => {
-    if (!button.contains(e.target)) preferred = e.target.closest('.model-row,.study-screen,.render-study,.diagram-card,.film-cover,.flow-step');
+  function selectPanel(figure) {
+    preferred = figure;
+    const row = figure.closest('.model-row');
+    const video = figure.querySelector('video');
+    const play = row.querySelector('.model-controls button');
+    if (enabled && video.paused && play.textContent === 'Play') play.click();
+    update();
+  }
+
+  for (const figure of document.querySelectorAll('.model-screens figure')) {
+    figure.tabIndex = 0;
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-label', 'Select audio for ' + figure.querySelector('video').getAttribute('aria-label'));
+    figure.onclick = () => selectPanel(figure);
+    figure.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPanel(figure);
+      }
+    };
+  }
+  document.addEventListener('click', e => {
+    if (button.contains(e.target) || e.target.closest('.model-screens figure')) return;
+    const area = e.target.closest('.model-row,.study-screen,.render-study,.diagram-card,.film-cover,.flow-step,dialog');
+    if (area && !(preferred && area.contains(preferred))) preferred = area;
     schedule();
   }, true);
   for (const event of ['play','pause','ended','loadedmetadata','emptied']) {

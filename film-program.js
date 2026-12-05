@@ -85,7 +85,7 @@
       : [['Executed proxy',film.proxy,''],[film.renderer,film.film,film.poster]];
     const wall=modal.querySelector('.program-screens');
     wall.classList.toggle('three-up',comparison);
-    let startOnOpen=card.closest('.program-rail') && !comparison;
+    let startOnOpen=!comparison;
     for(const [name,url,poster] of outputs) {
       const fig=document.createElement('figure');
       const label=document.createElement('figcaption');label.textContent=name;

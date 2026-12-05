@@ -79,6 +79,13 @@ for(const study of document.querySelectorAll('.render-study')){
     button.textContent='Play';button.setAttribute('aria-label','Play '+title);
     if(stopActiveStudy===pause)stopActiveStudy=null;
   }
+  let pointerStart;
+  const wipe=study.querySelector('.wipe');
+  wipe.addEventListener('pointerdown', e=>{pointerStart=[e.clientX,e.clientY];});
+  wipe.addEventListener('pointerup', e=>{
+    if(pointerStart && !active && Math.hypot(e.clientX-pointerStart[0],e.clientY-pointerStart[1])<5) button.click();
+    pointerStart=null;
+  });
   button.onclick=()=>{
     if(active){pause();return;}
     stopActiveStudy?.();
