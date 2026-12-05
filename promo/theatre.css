@@ -17,8 +17,8 @@
 #project-trailer{display:block;width:100%;max-height:73svh;aspect-ratio:16/9;background:#0a1014;object-fit:contain}
 .trailer-file{display:inline-block;margin-top:9px;font:500 12px Arial,sans-serif;color:var(--green)}
 .system-study .study-screen{position:relative}
-.system-study .study-refs{position:absolute;top:6px;right:6px;z-index:5;display:flex;gap:4px;align-items:flex-start;border:0;padding:0;margin:0}
-.system-study .study-refs a,.system-study .study-refs a:only-child{display:block;width:clamp(44px,5vw,76px)}
+.system-study .study-refs{position:absolute;top:6px;right:6px;width:34%;z-index:5;display:flex;gap:4px;align-items:flex-start;border:0;padding:0;margin:0}
+.system-study .study-refs a,.system-study .study-refs a:only-child{display:block;width:100%}
 .system-study .study-refs img,.system-study .study-refs a:only-child img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#141a1c;border:1px solid #cbd2cf;border-radius:3px}
 .system-study .study-refs a:is(:hover,:focus-visible) img{border-color:var(--orange)}
 @media(max-width:760px){.system-study .study-screen{grid-column:1/-1}}
