@@ -1,0 +1,4 @@
+#project-film {background:#14191a;color:#faf8f1;padding:clamp(24px,4vw,56px) max(16px,4vw);scroll-margin-top:1rem}
+#project-film .film-inner {max-width:1080px;margin:auto}
+#project-film h2 {margin:0 0 .45em;font:500 clamp(26px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-.025em}
+#project-film video {display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:6px;background:#101516}

@@ -50,8 +50,8 @@
 }
 .cover-copy h1 span {color:inherit}
 .cover-copy h2 {
-  font:400 clamp(25px,2.7vw,53px)/1.03 Georgia,"Times New Roman",serif;
-  letter-spacing:-.045em; max-width:18em; text-wrap:balance; color:#fffdf4;
+  font:400 min(4.15vw,clamp(25px,2.7vw,53px))/1.03 Georgia,"Times New Roman",serif;
+  letter-spacing:-.045em; max-width:none; white-space:nowrap; color:#fffdf4;
 }
 .cover-copy a {
   display:inline-flex;gap:15px;align-items:center;text-decoration:none;
@@ -131,7 +131,7 @@
   .film-cover .cover-film {object-position:53% center}
   .cover-copy {bottom:110px;max-width:calc(100% - 2 * var(--edge))}
   .cover-copy h1 {font-size:clamp(98px,23vw,165px)}
-  .cover-copy h2 {max-width:15em}
+
   .cover-tools {right:var(--edge);bottom:25px}
   .film-wall {height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
   .film-poster:first-child {grid-row:auto;grid-column:span 2;aspect-ratio:1.4}

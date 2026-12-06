@@ -99,8 +99,8 @@
       "state"
     ],
     "proxy": "program-films/night_relay-proxy.mp4",
-    "film": "program-films/night_relay-revised-d1.mp4",
-    "poster": "program-films/night_relay-revised-poster.jpg",
+    "film": "film-first/staging-media/yellow-case-v2.mp4",
+    "poster": "film-first/staging-media/yellow-case-v2.jpg",
     "renderer": "CodeV-Render",
     "source": "night_relay.mp4",
     "reference": "program-films/night_relay-reference.jpg",
@@ -378,5 +378,65 @@
     "reference": "program-films/xvl418u8fz-reference.jpg",
     "renderer": "Proxy-guided",
     "source": "xvl418u8fz-sd.mp4"
+  },
+  {
+    "id": "11_go_room",
+    "title": "One White Stone",
+    "description": "Four-shot staging",
+    "sections": [
+      "control"
+    ],
+    "renderer": "CodeV-Render",
+    "diagramThumb": "film-first/staging-media/11_go_room-reference.jpg",
+    "film": "film-first/staging-media/11_go_room-full.mp4",
+    "proxy": "film-first/staging-media/11_go_room-proxy.mp4",
+    "poster": "film-first/staging-media/11_go_room-poster.jpg",
+    "proxyPoster": "film-first/staging-media/11_go_room-proxyPoster.jpg",
+    "reference": "film-first/staging-media/11_go_room-reference.jpg"
+  },
+  {
+    "id": "06_soup",
+    "title": "Last Soup at the Pass",
+    "description": "Prop handoff",
+    "sections": [
+      "control"
+    ],
+    "renderer": "CodeV-Render",
+    "diagramThumb": "film-first/staging-media/06_soup-reference.jpg",
+    "film": "film-first/staging-media/06_soup-film.mp4",
+    "proxy": "film-first/staging-media/06_soup-proxy.mp4",
+    "poster": "film-first/staging-media/06_soup-poster.jpg",
+    "proxyPoster": "film-first/staging-media/06_soup-proxyPoster.jpg",
+    "reference": "film-first/staging-media/06_soup-reference.jpg"
+  },
+  {
+    "id": "02_moon",
+    "title": "The Late Stage Moon",
+    "description": "Stage continuity",
+    "sections": [
+      "state"
+    ],
+    "renderer": "CodeV-Render",
+    "diagramThumb": "film-first/staging-media/02_moon-reference.jpg",
+    "film": "film-first/staging-media/02_moon-film.mp4",
+    "proxy": "film-first/staging-media/02_moon-proxy.mp4",
+    "poster": "film-first/staging-media/02_moon-poster.jpg",
+    "proxyPoster": "film-first/staging-media/02_moon-proxyPoster.jpg",
+    "reference": "film-first/staging-media/02_moon-reference.jpg"
+  },
+  {
+    "id": "10_rooftop",
+    "title": "The Cat in the Projector Beam",
+    "description": "Light and shadow",
+    "sections": [
+      "state"
+    ],
+    "renderer": "CodeV-Render",
+    "diagramThumb": "film-first/staging-media/10_rooftop-reference.jpg",
+    "film": "film-first/staging-media/10_rooftop-film.mp4",
+    "proxy": "film-first/staging-media/10_rooftop-proxy.mp4",
+    "poster": "film-first/staging-media/10_rooftop-poster.jpg",
+    "proxyPoster": "film-first/staging-media/10_rooftop-proxyPoster.jpg",
+    "reference": "film-first/staging-media/10_rooftop-reference.jpg"
   }
 ]

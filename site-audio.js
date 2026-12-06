@@ -3,6 +3,7 @@
   const label = button.querySelector('span');
   // Encoded clips with a native audio stream, indexed by their deployed path.
   const tracks = new Set([
+    "film-first/staging-media/11_go_room-film.mp4",
     "capability-previews/night_futsal-wipe-d1-full.mp4",
     "chart-films/scheduling_chart_01_studio_meeting-shot.mp4",
     "chart-films/scheduling_chart_02_courtyard-shot.mp4",
@@ -142,8 +143,8 @@
       active.closest('.model-screens figure')?.removeAttribute('data-listening');
     }
     active = video;
-    const path = video && decodeURI(new URL(video.currentSrc).pathname).slice(new URL('.', document.baseURI).pathname.length);
-    const native = video && (tracks.has(path) || video.audioTracks?.length > 0);
+    const path = video?.currentSrc && decodeURI(new URL(video.currentSrc).pathname).slice(new URL('.', document.baseURI).pathname.length);
+    const native = video && (video === trailer || tracks.has(path) || video.audioTracks?.length > 0);
     if (video) {
       video.muted = !native;
       video.closest('.model-screens figure')?.setAttribute('data-listening', native ? 'Original audio' : 'No audio');
@@ -155,7 +156,11 @@
   function schedule() {
     if (!pending) { pending = true; requestAnimationFrame(update); }
   }
-  button.onclick = () => { enabled = !enabled; select(null); };
+  const trailer = document.querySelector('#project-film video');
+  button.onclick = () => {
+    enabled = !enabled;
+    select(enabled && trailer && !trailer.paused ? trailer : null);
+  };
   function selectPanel(figure) {
 
     const row = figure.closest('.model-row');
@@ -190,13 +195,15 @@
       select(document.querySelector('#cover-film'));
       return;
     }
+    if (e.target === trailer) { select(trailer); return; }
     const area = e.target.closest('.study-screen,.render-study,.flow-step,.dimension-leads .diagram-card');
     if (area && !e.target.closest('a')) select(area.querySelector('video'));
   });
   for (const event of ['play','pause','ended','loadedmetadata','emptied']) {
     document.addEventListener(event, e => {
       if (e.target instanceof HTMLVideoElement) {
-        if (event === 'play' && e.target !== active) e.target.muted = true;
+        if (event === 'play' && enabled && e.target === trailer) select(trailer);
+        else if (event === 'play' && e.target !== active) e.target.muted = true;
         schedule();
       }
     }, true);

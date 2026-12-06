@@ -268,3 +268,32 @@ body:has(.film-cover) .cover-dock{padding-right:115px}
   .compare-sidebar .compare-inputs img {max-height:150px}
 }
 .compare-sidebar .compare-inputs > div:has(a:nth-child(3)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Featured input diagrams use the same inset caption as the showcase cards. */
+.system-study .study-screen {
+  position: relative;
+  grid-column: 1 / -1;
+}
+.system-study .study-refs {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: auto;
+  padding: 0;
+  border: 0;
+}
+.system-study .study-refs a:only-child {
+  display: block;
+  width: auto;
+}
+.system-study .study-refs a::after {
+  font-size: 11px;
+}
+.system-study .study-refs a:only-child img {
+  width: clamp(98px, 10vw, 148px);
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #cbd2cf;
+  border-radius: 3px;
+}

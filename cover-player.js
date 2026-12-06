@@ -5,20 +5,27 @@ const reveal=coverElement('cover-reveal'), toggle=coverElement('cover-play');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reel=[
   ['club-shot','Pool Game','Pool Game'],
-  ['ice-stop','Brake and Spray Ice','Ice stop'],
   ['soccer','Soccer Play: Through the Legs','Soccer Play'],
-  ['scroll','Pull Back from the Unfolding Scroll','Scroll'],
-  ['colossus','A Colossus Sweeps Past the Camera','Flyby'],
+  ['stone','One White Stone','One White Stone'],
+  ['ice-stop','Brake and Spray Ice','Ice stop'],
+  ['colossus','A Colossus Sweeps Past the Camera','Colossus'],
+  ['eye','An Eye Opens to Reveal a Slit Pupil','Slit pupil'],
 ].map(([key,title,shortTitle])=>{
+  if(key==='stone'){
+    const base='film-first/staging-media/11_go_room';
+    return {key,title,shortTitle,video:base+'-film.mp4',proxy:base+'-proxy.mp4',
+      poster:base+'-poster.jpg',proxyPoster:base+'-proxyPoster.jpg',thumbnail:base+'-poster.jpg'};
+  }
   const soccer=key==='soccer';
   const base=soccer?'capability-previews/night_futsal-wipe':'renderer-films/'+key;
   const clip=key==='ice-stop'?base+'-brake':base;
   const end=soccer?'-full':'';
   return {key,title,shortTitle,video:clip+'-d1'+end+'.mp4'+(soccer || key==='club-shot'?'?v=audio':''),proxy:clip+'-proxy'+end+'.mp4',
     poster:base+'-d1'+end+'.jpg',proxyPoster:base+'-proxy'+end+'.jpg',
-    thumbnail:soccer?base+'-d1-full.jpg':base+'-thumb.webp'};
+    thumbnail:soccer || key==='eye'?base+'-d1'+end+'.jpg':base+'-thumb.webp'};
 });
 const boards={
+  stone:['film-first/staging-media/11_go_room-reference.jpg','Staging diagram'],
   'club-shot':['renderer-films/club-shot-table-axis.jpg','Shot plan','renderer-films/club-shot-table-axis.webp'],
   'ice-stop':['renderer-films/ice-stop-staging.jpg','Skating route','renderer-films/ice-stop-board-large.webp'],
   'soccer':['capability-previews/night_futsal-reference-0.jpg','Movement diagram']
@@ -45,7 +52,7 @@ function mix(amount){
   coverElement('cover-final-label').hidden=amount>88;
 }
 function openingShare(){
-  return ['scroll','colossus'].includes(reel[reelIndex].key)?100:75;
+  return ['colossus','eye'].includes(reel[reelIndex].key)?100:75;
 }
 function wipeSeconds(){
   return { 'ice-stop':1.45 }[reel[reelIndex].key]||1.8;

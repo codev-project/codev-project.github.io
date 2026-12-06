@@ -142,7 +142,7 @@
 
 .cover-dock{position:absolute;z-index:4;bottom:18px;left:var(--edge);right:var(--edge);display:flex;align-items:end;justify-content:space-between;gap:16px;pointer-events:none}
 .cover-dock .cover-tools{position:static;pointer-events:auto;justify-content:flex-end;flex-wrap:wrap;max-width:44%}
-#cover-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(51%,650px);pointer-events:auto}
+#cover-picker{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;width:min(51%,650px);pointer-events:auto}
 #cover-picker button{position:relative;padding:0;display:block;min-width:0;height:clamp(40px,4.4vw,58px);background:#101719;border:1px solid #fffa;border-radius:3px;overflow:hidden;cursor:pointer;color:#fff}
 #cover-picker button[aria-pressed=true]{border:2px solid var(--orange)}
 #cover-picker img{width:100%;height:100%;object-fit:cover;display:block}
@@ -210,3 +210,11 @@
 @media(max-width:480px){.cover-copy .cover-actions a{padding-inline:12px;font-size:14px;gap:4px}}
 
 #citation pre{margin:1rem 0 0;padding:clamp(14px,2.4vw,30px);border:1px solid #bac3ba;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.05vw,16px)/1.65 monospace}
+
+/* Each benchmark spans 0.40 score units; the ticks identify its displayed range. */
+.benchmarks .score-plot{display:grid;grid-template-columns:3.1ch minmax(0,1fr);gap:5px;align-items:stretch;margin-top:5px}
+.score-axis{position:relative;font:500 10px/1 var(--label);font-variant-numeric:tabular-nums;color:var(--soft)}
+.score-axis span{position:absolute;right:0;top:0;transform:translateY(-50%)}
+.score-axis span:nth-child(2){top:50%}
+.score-axis span:last-child{top:100%}
+.score-plot ul{border-top:1px solid #ffffff20}
